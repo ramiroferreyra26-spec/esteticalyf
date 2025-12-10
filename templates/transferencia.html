@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align:center; color:#d63384; margin-top: 30px;">
+    Confirmá tu turno
+</h2>
+
+<div class="form-wrapper">
+
+    <!-- Recomendaciones izquierda -->
+    <div class="recomendaciones">
+        <h3>Antes de tu turno</h3>
+        <ul class="recomendaciones-list">
+            <li>⚖️ Local inscripto en AFIP.</li>
+            <li>📄 Se puede emitir factura por tu pago.</li>
+            <li>💳 Señal protegida por normativa de consumo.</li>
+            <li>✔️ Tus servicios están asegurados.</li>
+            <li>💡 Revisá tus datos antes de confirmar.</li>
+        </ul>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="confirmacion-principal">
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" 
+             alt="Logo Estética LYF" class="logo-confirmacion">
+
+        <p><strong>Nombre:</strong> {{ turno.nombre }}</p>
+        <p><strong>Teléfono:</strong> {{ turno.numero }}</p>
+        <p><strong>Fecha:</strong> {{ turno.fecha }}</p>
+        <p><strong>Hora:</strong> {{ turno.hora }}</p>
+        <p><strong>Servicio:</strong> {{ turno.servicio }}</p>
+
+        <p class="pago-aviso">
+            Para confirmar tu turno, realizá la transferencia de la seña:
+        </p>
+
+        <div class="transfer-box">
+            <p><strong>Monto:</strong> <span style="color:#d63384;">${{ monto_transferencia }}</span></p>
+            <p><strong>Alias:</strong> {{ alias }}</p>
+            <p><strong>CBU:</strong> {{ cbu }}</p>
+            <p><strong>Titular:</strong> {{ titular }}</p>
+            <p><strong>DNI:</strong> {{ dni }}</p>
+        </div>
+
+        <!-- FORMULARIO ÚNICO REAL -->
+        <form action="/confirmado" method="POST" enctype="multipart/form-data" style="margin-top:20px;">
+
+            <!-- Datos ocultos del turno -->
+            <input type="hidden" name="nombre" value="{{ turno.nombre }}">
+            <input type="hidden" name="numero" value="{{ turno.numero }}">
+            <input type="hidden" name="fecha" value="{{ turno.fecha }}">
+            <input type="hidden" name="hora" value="{{ turno.hora }}">
+            <input type="hidden" name="servicio" value="{{ turno.servicio }}">
+
+            <label style="font-weight:bold; display:block; margin-bottom:10px;">
+                Cargar comprobante de transferencia:
+            </label>
+
+            <input type="file" name="comprobante" accept="image/*" required
+                   style="margin-bottom:15px;">
+
+            <!-- Botón principal -->
+            <button type="submit" class="btn-pagar">
+                Ya cargué el comprobante - Confirmar turno
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Recomendaciones derecha -->
+    <div class="recomendaciones">
+        <h3>Tips importantes</h3>
+        <ul class="recomendaciones-list">
+            <li>Revisá que tus datos estén correctos.</li>
+            <li>Si llegás tarde se pierde el turno.</li>
+            <li>Si no hay seña → no queda reservado.</li>
+            <li>Podés enviar el comprobante por WhatsApp.</li>
+            <li>Ropa cómoda y rostro limpio si es facial.</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- Botón WhatsApp -->
+<a href="https://wa.link/4mdvb9" target="_blank" class="btn-whatsapp">
+    <i class="fab fa-whatsapp" style="margin-right:6px;"></i> ¿Tenés dudas? Escribime
+</a>
+
+<!-- TU CSS COMPLETO SIN CAMBIOS -->
+<style>
+.form-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 10px 60px 10px;
+}
+
+.confirmacion-principal {
+    max-width: 400px;
+    width: 100%;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(214,51,132,0.2);
+    text-align: center;
+}
+
+.logo-confirmacion {
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+.transfer-box {
+    background: #ffe2f1;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #d63384;
+    text-align: left;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+.btn-pagar {
+    background-color:#d63384;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    display: inline-block;
+    text-decoration:none;
+}
+
+.btn-pagar:hover {
+    background-color:#b9256c;
+}
+
+.mp-img {
+    max-width: 200px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.recomendaciones {
+    max-width: 220px;
+    background-color: #ffd6eb;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(214, 51, 132, 0.3);
+    border: 2px solid #d63384;
+}
+
+.recomendaciones-list li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #c2185b;
+}
+
+.btn-whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #25d366;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe57;
+}
+
+@media (max-width: 768px) {
+    .form-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .recomendaciones {
+        max-width: 90%;
+    }
+
+    .confirmacion-principal {
+        max-width: 95%;
+        padding: 20px;
+    }
+
+    .logo-confirmacion {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .confirmacion-principal {
+        padding: 15px;
+    }
+
+    .recomendaciones {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .btn-pagar {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+</style>
+
+{% endblock %}

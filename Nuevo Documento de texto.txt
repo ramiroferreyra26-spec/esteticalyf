@@ -1,0 +1,6 @@
+dir C:\Users\Ramiro\Desktop\ngrok
+
+cd C:\Users\Ramiro\Desktop\ngrok
+.\ngrok.exe http 5000
+
+python app.py

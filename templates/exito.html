@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center; color:#d63384; margin-top: 30px;">
+    ¡Turno confirmado con éxito!
+</h2>
+
+<div class="form-wrapper" style="margin-bottom:50px;">
+
+    <div class="confirmacion-principal">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" 
+             alt="Logo Estética LYF" class="logo-confirmacion">
+
+        <h3 style="color:#d63384; margin-top:10px;">
+            🎉 ¡Muchas gracias por elegirnos!
+        </h3>
+
+        <p style="font-size: 1.1em; margin-top: 10px;">
+            Tu turno quedó registrado correctamente.<br>
+            En breve recibirás la confirmación por WhatsApp o correo.
+        </p>
+
+        <a href="/esteticalyfturnos" class="btn-volver-exito">
+            Volver al inicio
+        </a>
+    </div>
+
+</div>
+
+<style>
+.confirmacion-principal {
+    max-width: 420px;
+    width: 100%;
+    background-color: #fff;
+    padding: 35px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(214,51,132,0.2);
+    text-align: center;
+    margin: auto;
+}
+
+.logo-confirmacion {
+    max-width: 150px;
+    width: 100%;
+    border-radius: 15px;
+}
+
+.btn-volver-exito {
+    display: inline-block;
+    margin-top: 25px;
+    background-color:#d63384;
+    color:white;
+    padding:12px 22px;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+    transition: 0.3s;
+}
+
+.btn-volver-exito:hover {
+    background-color:#b9256c;
+}
+
+@media (max-width: 768px) {
+    .confirmacion-principal {
+        max-width: 90%;
+        padding: 25px;
+    }
+
+    .logo-confirmacion {
+        max-width: 120px;
+    }
+}
+</style>
+
+{% endblock %}

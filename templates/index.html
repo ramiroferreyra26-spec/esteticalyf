@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="titulo-servicios" style="text-align:center; color:#d63384; margin-top: 30px;">
+    Agendar Turno
+</h2>
+
+{% if error %}
+    <p style="color:red; text-align:center;">{{ error }}</p>
+{% endif %}
+
+<div class="form-wrapper">
+
+    <!-- Recomendaciones izquierda -->
+    <div class="recomendaciones">
+        <h3>Antes de tu turno</h3>
+        <ul class="recomendaciones-list">
+            <li>⚠️ Llegar con <strong>15 minutos de tolerancia</strong>.</li>
+            <li>⚠️ Acudir al turno <strong>sin acompañante</strong>.</li>
+            <li>⚠️ Si no podés asistir, podés <strong>reagendar</strong> según disponibilidad.</li>
+            <li>⚠️ Lavar o limpiar la zona de aplicación antes del turno.</li>
+            <li>⚠️ Evitar maquillaje excesivo o cremas en la zona a tratar.</li>
+            <li>⚠️ Traer tus dudas o consultas para aprovechar mejor tu tiempo.</li>
+        </ul>
+    </div>
+
+    <!-- Formulario -->
+    <form method="POST" action="/esteticalyfturnos">
+        <label for="nombre">Nombre y Apellido:</label>
+        <input type="text" name="nombre" id="nombre" required value="{{ request.form.nombre }}">
+
+        <label for="numero">Número de teléfono:</label>
+        <input type="text" name="numero" id="numero" required value="{{ request.form.numero }}">
+
+        <label for="servicio">¿Qué desea realizarse?</label>
+        <select name="servicio" id="servicio" required>
+            <option value="" disabled {% if not request.form.get('servicio') %}selected{% endif %}>Seleccione una opción</option>
+            <option value="pestañas" {% if request.form.get('servicio') == 'pestañas' %}selected{% endif %}>Pestañas</option>
+            <option value="uñas" {% if request.form.get('servicio') == 'uñas' %}selected{% endif %}>Uñas</option>
+            <option value="ambas" disabled>Ambas (RESERVAR CON UNA HORA DE DIFERENCIA Y PAGAR UNA SEÑA POR CADA UNA)</option>
+        </select>
+
+        <label for="fecha">Fecha:</label>
+        <input type="date" name="fecha" id="fecha" required value="{{ request.form.fecha }}">
+        <script>
+            const inputFecha = document.getElementById('fecha');
+            const hoy = new Date();
+            const dia = hoy.getDate();
+            const mes = hoy.getMonth();
+            const anio = hoy.getFullYear();
+
+            const minDate = hoy.toISOString().split('T')[0];
+            let maxDate;
+            if (dia >= 28) {
+                const siguienteMes = new Date(anio, mes + 2, 0);
+                maxDate = siguienteMes.toISOString().split('T')[0];
+            } else {
+                const finMes = new Date(anio, mes + 1, 0);
+                maxDate = finMes.toISOString().split('T')[0];
+            }
+            inputFecha.setAttribute('min', minDate);
+            inputFecha.setAttribute('max', maxDate);
+        </script>
+
+        <label for="hora">Hora:</label> 
+        <select name="hora" id="hora" required>
+            {% for hora in range(10, 18) %}
+                <option value="{{ hora }}:00" {% if request.form.get('hora') == (hora ~ ':00') %}selected{% endif %}>{{ hora }}:00</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Reservar Turno</button>
+    </form>
+
+    <!-- Recomendaciones derecha -->
+    <div class="recomendaciones">
+        <h3>Tips para tu visita</h3>
+        <ul class="recomendaciones-list">
+            <li>🎀 Evitar consumir cafeína justo antes del turno para relajarte.</li>
+            <li>🎀 Si tenés pestañas o uñas previas, comunicarlo al profesional.</li>
+            <li>🎀 Traer ropa cómoda y que permita fácil acceso al área a tratar.</li>
+            <li>🎀 Mantener uñas limpias si vas a un servicio de pestañas.</li>
+            <li>🎀 Llegar con rostro limpio si es un tratamiento facial o de pestañas.</li>
+        </ul>
+    </div>
+
+</div>
+
+<style>
+.form-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 10px 60px 10px;
+}
+
+form {
+    max-width: 420px;
+    width: 100%;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    color: #d63384;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #d63384;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #b9256c;
+}
+
+.recomendaciones {
+    max-width: 220px;
+    background-color: #ffd6eb;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(214, 51, 132, 0.3);
+    border: 2px solid #d63384;
+}
+
+.recomendaciones h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.recomendaciones-list li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #c2185b;
+}
+
+/* Adaptación para móviles */
+@media (max-width: 768px) {
+    .form-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 40px;
+    }
+
+    .recomendaciones {
+        max-width: 90%;
+    }
+
+    form {
+        max-width: 100%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-wrapper {
+        padding-bottom: 30px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    .recomendaciones {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+</style>
+{% endblock %}

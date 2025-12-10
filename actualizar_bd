@@ -1,0 +1,25 @@
+import sqlite3
+
+conn = sqlite3.connect("turnos.db")
+cursor = conn.cursor()
+
+# Agregar columnas si no existen
+try:
+    cursor.execute("ALTER TABLE turnos ADD COLUMN comprobante TEXT")
+except:
+    pass
+
+try:
+    cursor.execute("ALTER TABLE turnos ADD COLUMN titular TEXT")
+except:
+    pass
+
+try:
+    cursor.execute("ALTER TABLE turnos ADD COLUMN dni TEXT")
+except:
+    pass
+
+conn.commit()
+conn.close()
+
+print("Base de datos actualizada correctamente.")

@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+@keyframes pulseFire {
+    0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 87, 51, 0.6); }
+    50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(255, 40, 0, 1); }
+    100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 87, 51, 0.6); }
+}
+
+/* Animación de latido lento */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Contenedor principal */
+.sorteos-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+}
+
+/* Cartel de sorteos */
+.sorteos-cartel {
+    background: #ff69b4;
+    color: white;
+    padding: 20px 25px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(214, 51, 132, 0.6);
+    animation: heartbeat 4s infinite;  /* 🔥 más lento */
+    max-width: 250px;
+    margin-left: 20px;
+}
+
+/* Responsive: en pantallas pequeñas */
+@media (max-width: 900px) {
+    .sorteos-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .foto-local, 
+    .texto-info {
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+    .sorteos-cartel {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+    .texto-info h2 {
+        font-size: 1.6em !important;
+    }
+    .texto-info p {
+        font-size: 1em !important;
+    }
+    .texto-info a {
+        font-size: 16px !important;
+    }
+}
+
+/* Botones animados */
+.pulse-btn {
+    background:#d63384; 
+    color:white; 
+    padding:15px 25px; 
+    border-radius:8px; 
+    text-decoration:none; 
+    font-weight:bold;
+    display:inline-block;
+    font-size:18px;
+    animation: pulseFire 3.5s infinite;  /* 🔥 MUCHO más lento */
+}
+
+/* Bloques de texto */
+.texto-info {
+    flex: 1;
+    min-width: 320px;
+    text-align: left;
+    margin-top: 0;
+}
+
+.foto-local {
+    flex: 1;
+    text-align: right;
+    max-width: 520px;
+}
+
+</style>
+
+<section style="text-align:center; position: relative;">
+  <div class="sorteos-container">
+
+      <!-- Imagen del local -->
+      <div class="foto-local">
+          <img src="{{ url_for('static', filename='img/imagenlocal.png') }}" 
+               alt="Frente del local Estética LyF" 
+               style="width: 100%; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: block;">
+          <p style="margin-top: 10px; font-size: 18px; color: #444;">Nuestro local — Estética LyF</p>
+      </div>
+
+      <!-- Texto + bloques -->
+      <div class="texto-info">
+
+          <h2 style="color: #d67fa0; font-size: 1.9em; margin-bottom: 12px;">Estética LyF</h2>
+          <p style="font-size: 1.1em; line-height: 1.6; color: #444; margin-bottom: 12px;">
+              Desde <strong>2021</strong>, nos dedicamos con pasión al cuidado y embellecimiento de nuestras clientas.
+          </p>
+          <p style="font-size: 1.1em; line-height: 1.6; color: #444; margin-bottom: 30px;">
+              Tu satisfacción es nuestra prioridad, con atención personalizada y productos de alta calidad.
+          </p>
+
+          <h2 style="color:#d67fa0; margin-top:20px;">El mejor lugar para nosotras</h2>
+          <p style="font-size:18px;">Brindamos un servicio profesional y personalizado en pestañas, uñas y belleza facial.</p>
+
+          <div style="background:#d63384; color:white; padding:10px 20px; border-radius:10px; display:inline-block; margin-top:15px; animation: pulseFire 3.5s infinite; font-size:18px;">
+              🔥💅 Miércoles 20% OFF en lifting y esmaltado 💅🔥
+          </div>
+
+          <div style="margin-top:30px;">
+              <h3 style="color:#d67fa0; margin-top:20px;">Horarios</h3>
+              <p>Lunes a Sábado de 10:00 a 18:00</p>
+              <p>Domingos cerrado</p>
+          </div>
+
+          <div style="margin-top:30px;">
+              <a href="{{ url_for('index') }}" class="pulse-btn">🔥 Reservar mi turno ahora 🔥</a>
+          </div>
+
+          <div style="margin-top:40px; background:#fbe5ec; padding:20px; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+              <h3 style="color:#d67fa0; margin-bottom:10px;">📍 ¿Cómo encontrarnos?</h3>
+              <p style="font-size:17px; color:#444; line-height:1.5;">
+                  Estamos sobre <strong>Calle Mendoza</strong>, justo despues de <strong>Calle Monteagudo</strong>.
+              </p>
+              <a href="https://maps.app.goo.gl/JwR3TjErg2bvYHJw9" target="_blank" 
+                 style="display:inline-block; background:#d63384; color:white; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:bold; margin-top:10px;">
+                  🗺️ Ver ubicación en Google Maps
+              </a>
+          </div>
+
+      </div>
+
+      <!-- Cartel animado de sorteos -->
+      <div class="sorteos-cartel">
+          🎁 Todos los meses tenemos <br> sorteos para vos!<br>
+          Seguínos en <a href="https://www.instagram.com/estetica.lyf" target="_blank" style="color:#fff; text-decoration:underline;">Instagram</a> ✨
+      </div>
+
+  </div>
+</section>
+
+{% endblock %}

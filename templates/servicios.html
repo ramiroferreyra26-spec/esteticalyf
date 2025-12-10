@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="titulo-servicios" style="text-align:center; color:#d63384; margin-top: 30px;">
+    Nuestros Servicios
+</h2>
+
+<div style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+">
+
+    <!-- 5D Tech -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/5dtech1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Extensiones 5D Tech</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Técnica avanzada que aplica cinco extensiones finas por cada pestaña natural, logrando volumen máximo y efecto “full-look” sin sacrificar ligereza.
+            <br><strong>Perfecto para un look muy cargado pero liviano.</strong>
+        </p>
+    </div>
+
+    <!-- Clásicas -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/clasicas1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Pestañas Clásicas</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Técnica uno a uno: una extensión por cada pestaña natural, ideal para definir y alargar de forma elegante y natural.
+            <br><strong>Para quienes buscan naturalidad total.</strong>
+        </p>
+    </div>
+
+    <!-- Foxy -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/foxy1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Técnica Foxy</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Look “fox-eye” que alarga progresivamente las pestañas hacia el exterior, creando una mirada tipo gato estilizada.
+            <br><strong>Ideal para ojos caídos o redondos.</strong>
+        </p>
+    </div>
+
+    <!-- Híbridas -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/hibridas1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Pestañas Híbridas</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Combinación de técnica clásica y volumen: mezcla extensiones uno a uno con mini-abanicos para lograr textura y profundidad.
+            <br><strong>Un equilibrio entre natural y glam.</strong>
+        </p>
+    </div>
+
+    <!-- Lifting -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/lifting1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Lifting de Pestañas</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Realza tus pestañas naturales mediante curvado y elevación sin necesidad de extensiones.
+            <br><strong>Perfecto para un look limpio y fresco.</strong>
+        </p>
+    </div>
+
+    <!-- Volumen Ruso -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/ruso1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Volumen Ruso</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Varios filamentos ultrafinos aplicados por pestaña natural, logrando un volumen intenso y dramático.
+            <br><strong>Para quienes aman el máximo impacto.</strong>
+        </p>
+    </div>
+
+    <!-- Mega Volumen -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/mega1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Mega Volumen</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Técnica de abanicos ultralivianos XXL que crea el máximo volumen posible sin sobrecargar la pestaña natural.
+            <br><strong>El look más denso, glamoroso y dramático que existe.</strong>
+        </p>
+    </div>
+
+    <!-- Spire Lash -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/spirelash1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Spire Lash</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Técnica de diseño exclusivo que combina volumen, longitud y forma en espiral (“spire”).
+            <br><strong>Mirada única, personalizada y artística.</strong>
+        </p>
+    </div>
+
+    <!-- Soft Gel -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/softgel1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Soft Gel</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Extensiones rápidas, resistentes y ultralivianas.
+            <br><strong>Duración ideal con acabado perfecto.</strong>
+        </p>
+    </div>
+
+    <!-- Semipermanentes manos -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/semis1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Semipermanente (Manos)</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Esmaltado duradero, brillante y prolijo por semanas.
+            <br><strong>Ideal para uso diario.</strong>
+        </p>
+    </div>
+
+    <!-- Semipermanente manos + pies -->
+    <div class="zoom-container card-servicio" style="background:white; padding:15px; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;">
+        <img src="{{ url_for('static', filename='img/semispies1.png') }}" class="zoom-img" style="width:100%; border-radius:12px;">
+        <h3 style="color:#d63384; margin-top:15px;">Semipermanente (Manos y Pies)</h3>
+        <p style="font-size:0.95em; line-height:1.4; color:#555; margin-top:8px;">
+            Combinación completa para un look prolijo total.
+            <br><strong>Duración extra + brillo perfecto.</strong>
+        </p>
+    </div>
+
+</div>
+
+<!-- Modal Zoom -->
+<div id="zoomModal" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    opacity:0;
+    transition: opacity 0.3s ease;
+">
+    <img id="zoomImg" style="
+        max-width:90%;
+        max-height:90%;
+        border-radius:10px;
+        transform: scale(0.7);
+        transition: transform 0.3s ease;
+    ">
+</div>
+
+<style>
+    .modal-visible { display:flex !important; opacity:1 !important; }
+    .modal-img-zoom { transform: scale(1) !important; }
+</style>
+
+<script>
+    const modal = document.getElementById("zoomModal");
+    const modalImg = document.getElementById("zoomImg");
+
+    document.querySelectorAll(".zoom-img").forEach(img => {
+        img.addEventListener("click", function() {
+            modalImg.src = this.src;
+            modal.classList.add("modal-visible");
+            setTimeout(() => modalImg.classList.add("modal-img-zoom"), 10);
+        });
+    });
+
+    modal.addEventListener("click", function() {
+        modalImg.classList.remove("modal-img-zoom");
+        modal.style.opacity = "0";
+        setTimeout(() => modal.classList.remove("modal-visible"), 300);
+    });
+</script>
+
+<!-- ⭐⭐⭐ ANIMACIONES AÑADIDAS ⭐⭐⭐ -->
+<style>
+    .titulo-servicios {
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: aparecerTitulo 0.8s ease forwards, latido 1.8s ease-in-out infinite;
+    }
+
+    @keyframes aparecerTitulo {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes latido {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .card-servicio:hover {
+        animation: latido 1.6s infinite ease-in-out;
+    }
+
+    .card-servicio {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+        transition: 0.6s ease;
+    }
+
+    .card-servicio.visible {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+</style>
+
+<script>
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".card-servicio").forEach(card => {
+            observer.observe(card);
+        });
+    });
+</script>
+
+{% endblock %}
